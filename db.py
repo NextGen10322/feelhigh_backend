@@ -1,16 +1,16 @@
 import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-# Load .env.local ONLY for local development
-if os.getenv("ENV") != "production":
-    from dotenv import load_dotenv
-    load_dotenv(".env.local")
+# Load environment variables (.env and .env.local)
+load_dotenv(".env")
+load_dotenv(".env.local", override=True)
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if not DATABASE_URL:
-    raise RuntimeError("DATABASE_URL is not set")
+    raise RuntimeError("DATABASE_URL is not set in environment or .env file")
 
 engine = create_engine(
     DATABASE_URL,
@@ -25,7 +25,6 @@ SessionLocal = sessionmaker(
 
 Base = declarative_base()
 
-# ✅ THIS FUNCTION WAS MISSING
 def get_db():
     db = SessionLocal()
     try:

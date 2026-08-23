@@ -1,4 +1,10 @@
 import os
+from dotenv import load_dotenv
+
+# Ensure environment variables are loaded at startup
+load_dotenv(".env")
+load_dotenv(".env.local", override=True)
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -26,7 +32,7 @@ app.add_middleware(
 
 Base.metadata.create_all(bind=engine)
 
-# Upload endpoint (POST) - path: /upload/image
+# Include Routers
 app.include_router(auth.router)
 app.include_router(categories.router)
 app.include_router(products.router)
