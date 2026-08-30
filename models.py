@@ -106,8 +106,8 @@ class Order(Base):
     status = Column(Enum(OrderStatus), default=OrderStatus.PLACED)
     rejection_reason = Column(String, nullable=True)
 
-    delivery_boy_name = Column(String, nullable=True)     # notun
-    delivery_boy_phone = Column(String, nullable=True)    # notun
+    delivery_boy_name = Column(String, nullable=True)
+    delivery_boy_phone = Column(String, nullable=True)
 
     created_at = Column(DateTime, default=datetime.utcnow)
     user = relationship("User", back_populates="orders")

@@ -154,7 +154,7 @@ class OrderCreate(BaseModel):
     guest_pin_code: Optional[str] = None
     guest_city: Optional[str] = None
     guest_state: Optional[str] = None
-    payment_method: str = "online"   # notun
+    payment_method: str = "online"
     items: List[OrderItemCreate]
 
 

@@ -14,7 +14,7 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 SECRET_KEY = "changeme-secret-key"   
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # 1 din
+ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # 1 day (24 hours)
 
 
 def create_token(data: dict):
