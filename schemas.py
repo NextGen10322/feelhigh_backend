@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Optional, List
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, field_validator
 
 
 # ---------- USER ----------
@@ -103,6 +103,7 @@ class ProductOut(BaseModel):
     product_code: str
     name: str
     category_id: int
+    category: Optional[str] = None
     seller_id: Optional[int] = None
     price: float
     discount: float
@@ -113,6 +114,19 @@ class ProductOut(BaseModel):
     description: Optional[str] = None
     customization_available: bool
     is_active: bool
+
+    @field_validator("category", mode="before")
+    @classmethod
+    def extract_category_name(cls, v):
+        if v is None:
+            return None
+        if isinstance(v, str):
+            return v
+        if hasattr(v, "name"):
+            return v.name
+        if isinstance(v, dict):
+            return v.get("name")
+        return str(v)
 
     class Config:
         from_attributes = True
@@ -134,7 +148,7 @@ class OrderItemCreate(BaseModel):
 class OrderCreate(BaseModel):
     user_id: Optional[int] = None
     guest_name: str
-    guest_email: EmailStr
+    guest_email: str
     guest_phone: str
     guest_address: str
     guest_pin_code: Optional[str] = None
